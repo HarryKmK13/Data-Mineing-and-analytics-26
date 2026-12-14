@@ -8,12 +8,19 @@ This project analyzes Bay Area mortgage applications using Home Mortgage Disclos
 2. Review [logistic regression](Logistic%20Regression/Logistic%20Regression.ipynb) and [random forest modeling](Random%20Forest%20Modeling/Random_Forest_Modeling.ipynb).
 3. Explore [model performance and robustness](Model%20Performance%20%26%20Robustness/) and [racial disparity analysis](racial_disparity_analysis/). Both folders include saved results and figures.
 
-## Restore the datasets
+## Run locally
 
-The raw and cleaned HMDA datasets are compressed for GitHub. Larger archives are split into numbered parts. From this directory on macOS or Linux, run the following command once to restore all 12 CSVs in place.
+Clone the full repository so the notebooks can access the datasets, saved predictions and result tables. No Google account, Drive mount or manual data upload is needed. With Python 3.11 or 3.12 on macOS or Linux, run
 
 ```sh
-bash restore_data.sh
+git clone https://github.com/HarryKmK13/Data-Mineing-and-analytics-26.git
+cd Data-Mineing-and-analytics-26/Final-Project
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m jupyter lab
 ```
 
-The script keeps the archives and skips existing CSVs. Check the data paths in each notebook before running it in your own environment.
+Run each notebook from the first cell. The notebooks locate the project from the repository root or a project subdirectory and automatically extract required CSVs. To unpack all 12 datasets, run `python restore_data.py`. Existing CSVs are skipped.
+
+The main analysis uses the 2024 three-county sample. Earlier years are included for reference. To reproduce the workflow, run data preparation, both models, performance evaluation, disparity analysis and finally disparity visualization. Use the random forest file with the `.ipynb` extension. Rerunning analysis may replace saved outputs in the local checkout.
