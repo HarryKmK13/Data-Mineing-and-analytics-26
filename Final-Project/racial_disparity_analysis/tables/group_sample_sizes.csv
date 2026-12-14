@@ -1,0 +1,11 @@
+race_ethnicity,n,n_approved,n_denied,meets_team_rule
+2 or more minority races,31,24,7,False
+American Indian or Alaska Native,17,11,6,False
+Asian,2639,2175,464,True
+Black or African American,307,193,114,False
+Free Form Text Only,0,0,0,False
+Hispanic or Latino,649,444,205,True
+Joint,313,275,38,False
+Native Hawaiian or Other Pacific Islander,31,18,13,False
+Race Not Available,1566,1188,378,True
+White,2206,1797,409,True

@@ -1,0 +1,75 @@
+{
+  "version": "v2, 2024, three counties",
+  "year": 2024,
+  "counties": {
+    "06001": "Alameda",
+    "06041": "Marin",
+    "06075": "San Francisco"
+  },
+  "standard_products_only": false,
+  "label": "approved = 1 if action_taken is 1 (originated) or 2 (approved, not accepted); 0 if 3 (denied); other actions dropped",
+  "split_seed": 42,
+  "split": "60/20/20 train/validation/test, stratified by approved",
+  "validity_rules": {
+    "income_thousands": "<= 0 set to missing",
+    "property_value": "<= 0 set to missing",
+    "loan_to_value_ratio_pct": "<= 0 or > 200 set to missing",
+    "tract_to_msa_income_pct": "<= 0 set to missing"
+  },
+  "caps_fitted_on": "train split",
+  "cap_quantiles": [
+    0.005,
+    0.995
+  ],
+  "caps": {
+    "loan_amount": {
+      "low": 25000.0,
+      "high": 3821300.0000000102
+    },
+    "income_thousands": {
+      "low": 17.0,
+      "high": 1998.9199999999983
+    },
+    "property_value": {
+      "low": 295000.0,
+      "high": 7005000.0
+    }
+  },
+  "race_ethnicity": "'Hispanic or Latino' if derived_ethnicity is Hispanic or Latino, otherwise derived_race",
+  "reportable_group_rule": {
+    "min_test_approved": 300,
+    "min_test_denied": 100
+  },
+  "counts": {
+    "raw_rows_5_counties": 101495,
+    "raw_rows_3_counties": 53774,
+    "clean_rows": 38793,
+    "approved": 30624,
+    "denied": 8169,
+    "split_counts": {
+      "train": 23275,
+      "test": 7759,
+      "validation": 7759
+    }
+  },
+  "by_county": [
+    {
+      "county_name": "Alameda",
+      "rows": 26085,
+      "approved": 20509,
+      "approval_rate": 0.7862
+    },
+    {
+      "county_name": "San Francisco",
+      "rows": 8188,
+      "approved": 6559,
+      "approval_rate": 0.8011
+    },
+    {
+      "county_name": "Marin",
+      "rows": 4520,
+      "approved": 3556,
+      "approval_rate": 0.7867
+    }
+  ]
+}
